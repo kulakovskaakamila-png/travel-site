@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Світ подорожей — натхнення, маршрути та практичні поради для тих, хто відкриває нові місця.">
+  <meta name="keywords" content="подорожі, туризм, туристичні маршрути, поради мандрівникам, цікаві місця">
+  <meta name="author" content="Навчальний проєкт">
+  <title>Світ подорожей — відкривай нові місця</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17324d;
+      --muted: #526579;
+      --accent: #087e8b;
+      --accent-dark: #06616b;
+      --paper: #f4f8fb;
+      --white: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    .container { width: min(1080px, 92%); margin: 0 auto; }
+    header {
+      background: var(--white);
+      box-shadow: 0 2px 12px rgba(23, 50, 77, 0.08);
+      position: relative;
+      z-index: 1;
+    }
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding: 14px 0;
+    }
+    .brand {
+      font-size: 1.35rem;
+      font-weight: 800;
+      text-decoration: none;
+      color: var(--accent-dark);
+    }
+    nav { display: flex; flex-wrap: wrap; gap: 18px; }
+    nav a { text-decoration: none; font-weight: 700; }
+    nav a:hover, nav a:focus { color: var(--accent); text-decoration: underline; }
+    .hero {
+      color: var(--white);
+      min-height: 430px;
+      display: grid;
+      align-items: center;
+      background:
+        linear-gradient(90deg, rgba(9, 35, 54, .82), rgba(9, 35, 54, .25)),
+        url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1800&q=85") center 52% / cover;
+    }
+    .hero-content { max-width: 650px; padding: 76px 0; }
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      font-size: .82rem;
+      font-weight: 700;
+    }
+    h1 { font-size: clamp(2.4rem, 6vw, 4.5rem); line-height: 1.08; margin: 12px 0 18px; }
+    .hero p { font-size: 1.15rem; max-width: 580px; }
+    .button {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 12px 20px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .button:hover, .button:focus { background: var(--accent-dark); }
+    section { padding: 64px 0; }
+    .section-heading { max-width: 680px; margin-bottom: 28px; }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.2; margin: 0 0 12px; }
+    .section-heading p, .intro { color: var(--muted); }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .card {
+      background: var(--white);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 5px 22px rgba(23, 50, 77, .08);
+    }
+    .card img { display: block; width: 100%; height: 210px; object-fit: cover; }
+    .card-content { padding: 20px; }
+    .card h3 { margin: 0 0 8px; font-size: 1.25rem; }
+    .card p { margin: 0; color: var(--muted); }
+    .tips {
+      background: #e8f2f4;
+    }
+    .tips-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px 30px;
+      padding: 0;
+      list-style: none;
+    }
+    .tips-list li {
+      background: var(--white);
+      border-radius: 10px;
+      padding: 18px;
+    }
+    .tips-list strong { display: block; margin-bottom: 5px; }
+    .contact-panel {
+      background: var(--white);
+      padding: 28px;
+      border-radius: 14px;
+      box-shadow: 0 5px 22px rgba(23, 50, 77, .06);
+    }
+    footer {
+      background: #102b40;
+      color: var(--white);
+      padding: 24px 0;
+      text-align: center;
+    }
+    footer p { margin: 0; }
+    @media (max-width: 760px) {
+      .cards { grid-template-columns: 1fr; }
+      .tips-list { grid-template-columns: 1fr; }
+      .nav { justify-content: center; }
+      nav { justify-content: center; }
+      .hero { min-height: 390px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home">Світ подорожей</a>
+      <nav aria-label="Головна навігація">
+        <a href="#about">Про подорожі</a>
+        <a href="#places">Популярні місця</a>
+        <a href="#tips">Поради</a>
+        <a href="#contact">Контакти</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-content">
+        <p class="eyebrow">Натхнення для мандрівників</p>
+        <h1>Відкривай світ. Створюй спогади.</h1>
+        <p>Подорожі допомагають побачити незвичайне, познайомитися з різними культурами та краще зрозуміти світ навколо.</p>
+        <a class="button" href="#places">Обрати напрямок</a>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Подорожі починаються з цікавості</h2>
+          <p class="intro">Цей сайт створено для тих, хто мріє про нові маршрути та хоче подорожувати цікаво й відповідально.</p>
+        </div>
+        <p>Навіть коротка мандрівка може подарувати яскраві враження. Плануючи поїздку, варто заздалегідь дізнатися про місцеві традиції, особливості транспорту та правила поведінки. Відповідальний туризм допомагає берегти природу, поважати культуру місцевих громад і залишати після себе добрі спогади.</p>
+      </div>
+    </section>
+
+    <section id="places">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Популярні місця для натхнення</h2>
+          <p>Кілька ідей для майбутньої подорожі — від гірських краєвидів до затишних європейських міст.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80" alt="Величні гірські вершини під блакитним небом">
+            <div class="card-content">
+              <h3>Гірські маршрути</h3>
+              <p>Гори приваблюють чистим повітрям, мальовничими стежками та неймовірними панорамами.</p>
+            </div>
+          </article>
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=900&q=80" alt="Барвисте італійське містечко на узбережжі">
+            <div class="card-content">
+              <h3>Міста Європи</h3>
+              <p>Старовинна архітектура, музеї та місцева кухня допомагають відчути характер кожного міста.</p>
+            </div>
+          </article>
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80" alt="Спокійне озеро серед зелених гір">
+            <div class="card-content">
+              <h3>Відпочинок біля озера</h3>
+              <p>Природні водойми — чудове місце для спокійного відпочинку, прогулянок і фотографій.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="tips" id="tips">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Корисні поради туристам</h2>
+          <p>Проста підготовка зробить поїздку комфортнішою та допоможе уникнути зайвих турбот.</p>
+        </div>
+        <ul class="tips-list">
+          <li><strong>Плануйте заздалегідь</strong>Перевірте документи, квитки, житло та прогноз погоди.</li>
+          <li><strong>Беріть необхідне</strong>Складіть список речей і не перевантажуйте багаж.</li>
+          <li><strong>Поважайте місцеві звичаї</strong>Дізнайтеся про традиції та правила поведінки в місці подорожі.</li>
+          <li><strong>Бережіть природу</strong>Не залишайте сміття та дотримуйтеся позначених маршрутів.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-panel">
+          <h2>Контакти</h2>
+          <p>Це навчальний вебсайт, створений у межах практичної роботи з теми реєстрації сайту в пошукових системах.</p>
+          <p>Автор: студент(ка) навчальної групи</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Світ подорожей. Навчальний проєкт.</p>
+    </div>
+  </footer>
+</body>
+</html>
